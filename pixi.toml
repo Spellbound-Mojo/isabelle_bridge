@@ -1,0 +1,40 @@
+[workspace]
+name = "isabelle_bridge"
+version = "0.1.0"
+description = "Export Isabelle/HOL theories and proofs as OpenTheory articles, and replay standard OpenTheory articles in Isabelle/HOL"
+authors = ["Anatoly Vitold Stankyavichyus <anatolyvitold@outlook.com>"]
+license = "Apache-2.0 WITH LLVM-exception"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# Isabelle itself is not a conda package: the pinned release (scripts/isabelle.py)
+# must be installed and on PATH as `isabelle`.
+[tasks]
+isabelle-check = { cmd = "python scripts/isabelle.py check", description = "Verify that the installed Isabelle matches the pinned release" }
+component-build = { cmd = "python scripts/isabelle.py build", description = "Register the component in the isolated Isabelle home and build its Scala module" }
+test = "python -m unittest discover -s tests -p 'test_*.py'"
+reader-test = "python scripts/test_exports.py"
+hol-test = "python scripts/test_exports.py --hol"
+translation-test = "python scripts/test_translation.py"
+afp-fetch = "python scripts/afp.py"
+definition-test = "python scripts/test_definitions.py"
+proof-reader-test = "python scripts/test_proofs.py"
+fields-proof-reader-test = "python scripts/test_proofs.py --fields"
+import-test = "python scripts/test_import.py"
+
+[dependencies]
+python = ">=3.11"
+
+[feature.docs.dependencies]
+python = "3.14.*"
+mkdocs = "==1.6.1"
+pygments = "==2.19.2"
+pymdown-extensions = "==12.1"
+
+[feature.docs.tasks]
+docs-build = "python -m mkdocs build --strict"
+docs-serve = "python -m mkdocs serve"
+docs-check = "python scripts/check_docs.py"
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }

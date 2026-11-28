@@ -1,0 +1,56 @@
+site_name: isabelle_bridge
+site_description: Export Isabelle/HOL theories and proofs as OpenTheory articles, and replay standard OpenTheory articles in Isabelle/HOL.
+site_url: https://spellbound-mojo.github.io/isabelle_bridge/
+repo_url: https://github.com/Spellbound-Mojo/isabelle_bridge
+docs_dir: docs/content
+site_dir: .cache/docs-site
+use_directory_urls: true
+strict: true
+theme:
+  name: null
+  custom_dir: docs/theme
+  static_templates: [404.html]
+plugins:
+  - search:
+      lang: en
+      min_search_length: 2
+hooks:
+  - docs/hooks.py
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - fenced_code
+  - tables
+  - pymdownx.arithmatex:
+      generic: true
+  - toc:
+      permalink: true
+  - codehilite:
+      guess_lang: false
+not_in_nav: |
+  /search.md
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+watch:
+  - src
+  - thys
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - Exporting Isabelle/HOL: guides/exporting.md
+      - Importing OpenTheory: guides/importing.md
+  - Reference:
+      - CLI & ML API: reference/cli-and-api.md
+      - Extended Article Format: reference/article-format.md
+      - Isabelle/HOL Translation: reference/translation.md
+  - Development:
+      - Testing & Contributing: contributing/development.md

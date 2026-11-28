@@ -1,0 +1,44 @@
+session Bridge_Reader_Test = HOL +
+  options [document = false]
+  theories Reader_Fixture
+
+session Bridge_Translation_Test in translation = HOL +
+  options [document = false, export_theory = true]
+  theories Translation_Fixture
+
+session Bridge_Definition_Test in definitions = HOL +
+  options [document = false, export_theory = true]
+  theories
+    Definition_Fixture
+    Oracle_Fixture
+    Extra_Axiom_Fixture
+    Descendant_Fixture
+
+session Bridge_Proof_Test in proofs = HOL +
+  options [document = false, threads = 2, parallel_proofs = 1,
+    export_theory = true, record_proofs = 2, export_proofs = true]
+  theories Proof_Fixture Proof_Unrecorded_Ancestor Proof_Oracle
+
+session Bridge_Proof_Constructors in proof_constructors = Pure +
+  options [document = false, threads = 2, parallel_proofs = 1,
+    export_theory = true, record_proofs = 2, export_proofs = true]
+  sessions HOL
+  theories HOL.Hilbert_Choice Proof_Constructors
+
+session Bridge_Proof_Fields in proof_fields = Pure +
+  options [document = false, threads = 2, parallel_proofs = 1,
+    export_theory = true, record_proofs = 2, export_proofs = true]
+  sessions HOL
+  theories Fields_Proof
+
+session Bridge_Import_Test in import = OpenTheory_Import +
+  options [document = false, threads = 2, parallel_proofs = 1]
+  theories Import_Rules Import_Hostile Import_Custom Import_Declarations Import_Open
+
+session Bridge_Sorted_Typedef in sorted_typedef = HOL +
+  options [document = false, export_theory = true, threads = 2]
+  theories Sorted_Typedef
+
+session Bridge_Phantom_Typedef in phantom_typedef = HOL +
+  options [document = false, export_theory = true, threads = 2]
+  theories Phantom_Typedef

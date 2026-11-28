@@ -1,0 +1,15 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# build outputs, the documentation site and test reports
+build/
+.cache/
+
+# editor and OS files
+.DS_Store
+._*
+__pycache__/
+
+# Isabelle component outputs and the isolated Isabelle user home
+lib/*.jar

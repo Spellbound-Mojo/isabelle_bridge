@@ -1,0 +1,40 @@
+title = isabelle_bridge
+module = lib/isabelle_bridge.jar
+requirements = \
+  env:ISABELLE_SCALA_JAR
+sources = \
+  src/bridge_tool.scala \
+  src/import_tool.scala \
+  src/export_reader.scala \
+  src/proof_reader.scala \
+  src/statement_syntax.scala \
+  src/translate.scala \
+  src/derivation_audit.scala \
+  src/definition_plan.scala \
+  src/article_writer.scala \
+  src/article_sharing.scala \
+  src/proof_commands.scala \
+  src/proof_translate.scala \
+  src/proof_articles.scala \
+  src/statement_articles.scala \
+  tests/export_reader_test.scala \
+  tests/proof_reader_test.scala \
+  tests/proof_commands_test.scala \
+  tests/proof_axioms_test.scala \
+  tests/proof_translate_test.scala \
+  tests/translate_test.scala \
+  tests/translation_corpus.scala \
+  tests/definition_test.scala \
+  tests/article_preflight.scala \
+  tests/article_writer_test.scala \
+  tests/article_sharing_test.scala \
+  tests/proof_sharing_export_test.scala \
+  tests/fields_proof_test.scala \
+  tests/foundation_corpus.scala \
+  tests/native_syntax.scala \
+  tests/i2_corpus.scala \
+  tests/class_relation_audit.scala \
+  tests/function_instance_audit.scala \
+  tests/statement_articles_test.scala
+services = \
+  isabelle.isabelle_bridge.Tools

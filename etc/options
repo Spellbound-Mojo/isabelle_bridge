@@ -1,0 +1,6 @@
+(* :mode=isabelle-options: *)
+
+section "isabelle_bridge"
+
+option opentheory_export_tier : string = "statements"
+  -- "what the exporter writes: statements (tier 1) or proofs (tier 2)"

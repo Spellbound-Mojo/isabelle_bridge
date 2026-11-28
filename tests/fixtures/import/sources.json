@@ -1,0 +1,24 @@
+[
+  {
+    "file": "truth.art",
+    "sha256": "f4f2fcc0c0f039985d9ab73899e6846632dada79006238d45acc7b83b8e45ff8",
+    "description": "Minimal standard OpenTheory v6 article proving Data.Bool.T"
+  },
+  {
+    "file": "mapped_refl.art",
+    "sha256": "ce73449b7106650f188c16fe3fa51c8e68f752270a760cb72d1b1020fa17dd33",
+    "description": "Standard OpenTheory v6 article exercising custom type and constant mappings"
+  },
+  {
+    "file": "bool-def.art",
+    "sha256": "c91af3859eeb7c9d4443c1a0c0995830ef608fd504880716efa25d5cd93ebcc3",
+    "package": "bool-def-1.11",
+    "package_checksum": "0a4ed62119c317adca068ae0550c03a7c636698c",
+    "source": "OpenTheory package repository",
+    "license": "HOLLight",
+    "author": "Joe Leslie-Hurd <joe@gilith.com>",
+    "provenance": "HOL Light theory extracted on 2014-11-17",
+    "license_url": "https://www.gilith.com/opentheory/licenses/HOLLight.txt",
+    "license_file": "HOLLight-LICENSE.txt"
+  }
+]
